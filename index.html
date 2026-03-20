@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Madurai Temple Street Map</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-shell">
+        <header class="hero panel">
+            <p class="eyebrow">Temple Mapping System</p>
+            <h1>Madurai Meenakshi Temple Streets</h1>
+            <p class="hero-text">
+                
+                
+            </p>
+        </header>
+
+        <main class="content-grid">
+            <section class="map-panel panel full-map-panel">
+                <div class="panel-heading map-heading">
+                    <div>
+                        <p class="section-kicker">Temple Map</p>
+                        <h2>Full layout around the temple</h2>
+                    </div>
+                    <div class="map-tools">
+                        <button class="action-button accent" onclick="showActiveLoop()">Show Selected Loop</button>
+                        <button class="action-button" onclick="showAllLoops()">Show All 4 Loops</button>
+                        <button class="action-button" onclick="locateTemple()">Temple Focus</button>
+                        <button class="action-button" onclick="locateUser()">Locate Me</button>
+                    </div>
+                </div>
+                <div class="map-stage">
+                    <div class="temple-overlay">
+                        <span class="temple-overlay-tag">Temple Core</span>
+                        <h3>Meenakshi Amman Temple</h3>
+                        <p>Central sacred landmark within the Madurai street-ring layout.</p>
+                    </div>
+                    <div id="map"></div>
+                </div>
+            </section>
+
+            <section class="street-detail-row">
+                <section class="street-panel panel">
+                    <div class="panel-heading panel-heading-compact">
+                        <p class="section-kicker">Street Rings</p>
+                        <h2>Proper 4-side street layout</h2>
+                        <p class="panel-copy">
+                            Switch between the street rings and hover over any side to preview that street.
+                        </p>
+                    </div>
+
+                    <div class="ring-tabs">
+                        <button class="ring-tab active" data-ring="masi" onclick="setActiveRing('masi')">Masi</button>
+                        <button class="ring-tab" data-ring="avani" onclick="setActiveRing('avani')">Avani</button>
+                        <button class="ring-tab" data-ring="veli" onclick="setActiveRing('veli')">Veli</button>
+                        <button class="ring-tab" data-ring="chithirai" onclick="setActiveRing('chithirai')">Chithirai</button>
+                    </div>
+
+                    <div class="street-cross">
+                        <button class="street-card north" id="streetNorth"></button>
+                        <button class="street-card west" id="streetWest"></button>
+                        <div class="street-center">
+                            <span class="center-badge">Temple Core</span>
+                            <h3 id="activeRingTitle">Masi Streets</h3>
+                            <p id="activeRingDescription">View the main sacred loop around the temple.</p>
+                        </div>
+                        <button class="street-card east" id="streetEast"></button>
+                        <button class="street-card south" id="streetSouth"></button>
+                    </div>
+                </section>
+
+                <section class="detail-panel panel">
+                    <div class="panel-heading panel-heading-compact">
+                        <p class="section-kicker">Street Details</p>
+                        <h2>Street layout and description</h2>
+                        <p class="panel-copy">
+                            Hover over a street card or map marker to view its layout, name, and description.
+                        </p>
+                    </div>
+                    <article class="detail-card" id="detailCard"></article>
+                </section>
+            </section>
+
+            <section class="history-panel panel">
+                <div class="panel-heading">
+                    <p class="section-kicker">Street History</p>
+                    <h2>Temple and all four street rings</h2>
+                </div>
+                <div class="history-grid" id="historyGrid"></div>
+            </section>
+        </main>
+    </div>
+
+    <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
